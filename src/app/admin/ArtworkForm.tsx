@@ -76,9 +76,13 @@ export default function ArtworkForm({ artwork }: { artwork?: Artwork }) {
       <form className="panel" onSubmit={onSubmit}>
         {error && <div className="notice err">{error}</div>}
         <div className="field">
-          <label htmlFor="image">Photo</label>
-          <input id="image" type="file" accept="image/*" required={!artwork}
-            onChange={(e) => { const x = e.target.files?.[0] ?? null; setFile(x); if (x) setPreview(URL.createObjectURL(x)); }} />
+          <label>Photo</label>
+          <label className="upload-box" htmlFor="image">
+            {preview ? "Tap to change photo" : "Tap to take a photo or choose one"}
+            <small>From your camera, photo library or computer</small>
+            <input id="image" type="file" accept="image/*"
+              onChange={(e) => { const x = e.target.files?.[0] ?? null; setFile(x); if (x) setPreview(URL.createObjectURL(x)); }} />
+          </label>
           {preview && <img src={preview} alt="" className="preview" />}
         </div>
         <div className="field"><label htmlFor="title">Title</label><input id="title" name="title" required defaultValue={artwork?.title} /></div>
@@ -87,7 +91,7 @@ export default function ArtworkForm({ artwork }: { artwork?: Artwork }) {
           <div className="field"><label htmlFor="dimensions">Size</label><input id="dimensions" name="dimensions" placeholder="60 × 90 cm" defaultValue={artwork?.dimensions ?? ""} /></div>
         </div>
         <div className="row">
-          <div className="field"><label htmlFor="price">Price (CA$)</label><input id="price" name="price" inputMode="decimal" placeholder="Leave empty for “Price on request”" defaultValue={artwork?.price ?? ""} /></div>
+          <div className="field"><label htmlFor="price">Price (CA$)</label><input id="price" name="price" inputMode="decimal" placeholder="Empty = price on request" defaultValue={artwork?.price ?? ""} /></div>
           <div className="field"><label htmlFor="year">Year</label><input id="year" name="year" inputMode="numeric" placeholder="2026" defaultValue={artwork?.year ?? ""} /></div>
         </div>
         <div className="field"><label htmlFor="description">Description</label><textarea id="description" name="description" defaultValue={artwork?.description ?? ""} /></div>
