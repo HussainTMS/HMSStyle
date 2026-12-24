@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HMSstyle
 
-## Getting Started
+Online gallery for HMSstyle original paintings.
 
-First, run the development server:
+- **Gallery** (`/`): every published artwork, with price in CA$ or "Sold".
+- **Artwork page** (`/art/<id>`): large photo, details, and a "Request to buy" form.
+- **Request to buy**: emails the artist (name, email, phone, message) and keeps a backup copy in the database. No payments.
+- **Admin** (`/admin`): the artist logs in to add, edit, hide, mark sold, or delete artworks. Photos are resized automatically before upload.
+
+Built with Next.js, Supabase (database, image storage, login) and Resend (email). Hosted on Vercel.
+
+## One-time setup
+
+1. **Supabase** (supabase.com, free plan): create a project. Open *SQL Editor*, paste `supabase/schema.sql`, press *Run*.
+   Under *Authentication*, turn off "Allow new users to sign up", then *Users → Add user* with the artist's email and a password.
+2. **Resend** (resend.com, free plan): sign up with the email that should receive requests, create an API key.
+   Later, add and verify `hmsstyle.com` under *Domains* so emails come from `requests@hmsstyle.com`.
+3. **Vercel** (vercel.com, free plan): import this GitHub repository and add the variables from `.env.example`.
+4. **Domains**: in Vercel → *Settings → Domains*, add `hmsstyle.com`, `www.hmsstyle.com` and `hmsstyle.ca` (set `.ca` to redirect to `.com`), then copy the DNS records Vercel shows into your domain registrar.
+
+## Changing the look
+
+All colours and fonts live at the top of `src/app/globals.css` (`--bg`, `--accent`, …) and in `src/app/layout.tsx`.
+
+## Local development
 
 ```bash
+cp .env.example .env.local   # fill in values
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Without Supabase keys the site shows four sample artworks so the design can be previewed.
