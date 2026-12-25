@@ -14,5 +14,10 @@ export const about = {
 
 export const contact = {
   title: "Contact",
-  intro: "Questions, commissions or a visit to see a piece in person: send a message and I'll reply by email.",
+  intro: "Questions, commissions or a visit to see a piece in person: call, email, or send a message below.",
+  phone: "647 515 2839",
+  phoneLink: "tel:+16475152839",
+  email: "hanadi74salah@hotmail.com",
+  instagram: "HMSStyle74",
+  instagramLink: "https://instagram.com/HMSStyle74",
 };
