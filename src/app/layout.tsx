@@ -8,8 +8,8 @@ const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://hmsstyle.com"),
-  title: { default: "HMSstyle — Original Art", template: "%s · HMSstyle" },
-  description: "Original paintings and art pieces by HMSstyle. Browse the collection and request to buy.",
+  title: { default: "HMS Style — Every Piece Has a Story", template: "%s · HMS Style" },
+  description: "HMS Style original art. Every piece has a story, every creation has a soul. Browse the collection and request to buy.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

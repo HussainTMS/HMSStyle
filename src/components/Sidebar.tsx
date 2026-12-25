@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import Logo from "./Logo";
 
 const links = [
   { href: "/about", label: "About" },
@@ -21,9 +22,8 @@ export default function Sidebar() {
   return (
     <aside className={`sidebar${open ? " open" : ""}`}>
       <div className="sidebar-top">
-        <Link href="/" className="brand">
-          HMS<span>style</span>
-          <small>Original Art</small>
+        <Link href="/" className="brand" aria-label="HMS Style home">
+          <Logo />
         </Link>
         <button className="menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
           <span /><span /><span />
@@ -36,7 +36,7 @@ export default function Sidebar() {
           </Link>
         ))}
       </nav>
-      <div className="sidebar-foot">© {new Date().getFullYear()} HMSstyle</div>
+      <div className="sidebar-foot">© {new Date().getFullYear()} HMS Style</div>
     </aside>
   );
 }

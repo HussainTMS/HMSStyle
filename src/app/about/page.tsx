@@ -11,7 +11,7 @@ export default async function AboutPage() {
   return (
     <>
       <section className="page-head">
-        <p className="eyebrow">HMSstyle</p>
+        <p className="eyebrow">About HMS Style</p>
         <h1>{about.title}</h1>
         <hr className="rule" />
       </section>
@@ -21,6 +21,7 @@ export default async function AboutPage() {
         )}
         <div className="prose">
           {about.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+          <p className="closing">{about.closing}</p>
           <p style={{ marginTop: 32 }}>
             <Link href="/" className="btn">View the gallery</Link>
           </p>
