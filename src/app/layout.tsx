@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Cormorant_Garamond, Inter } from "next/font/google";
+import Sidebar from "@/components/Sidebar";
 import "./globals.css";
 
 const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-display" });
@@ -16,18 +16,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
-        <header className="site-header">
-          <div className="container">
-            <Link href="/" className="brand">HMS<span>style</span></Link>
-            <nav className="nav">
-              <Link href="/">Gallery</Link>
-            </nav>
+        <div className="shell">
+          <Sidebar />
+          <div className="content">
+            <main className="container">{children}</main>
+            <footer className="site-footer">
+              <div className="container">All artworks are original and protected by copyright.</div>
+            </footer>
           </div>
-        </header>
-        <main className="container">{children}</main>
-        <footer className="site-footer">
-          <div className="container">© {new Date().getFullYear()} HMSstyle. All artworks are original and protected by copyright.</div>
-        </footer>
+        </div>
       </body>
     </html>
   );

@@ -12,8 +12,8 @@ function swatch(a: string, b: string, c: string) {
 const base = { image_path: null, published: true, sort_order: 0, created_at: "2026-01-01" };
 
 export const sampleArtworks: Artwork[] = [
-  { ...base, id: "sample-1", title: "Desert Light", medium: "Acrylic on canvas", dimensions: "60 × 75 cm", year: 2025, price: 850, sold: false, description: "Warm layers of ochre and rose, painted in the late afternoon.", image_url: swatch("#e9c9a0", "#b5653f", "#f4e3c8") },
-  { ...base, id: "sample-2", title: "Quiet Harbour", medium: "Oil on canvas", dimensions: "50 × 50 cm", year: 2024, price: 1200, sold: true, description: "Calm blues and a single warm horizon line.", image_url: swatch("#9fb7c9", "#2f4b63", "#e7d7b9") },
-  { ...base, id: "sample-3", title: "Garden Study No. 4", medium: "Mixed media on paper", dimensions: "30 × 40 cm", year: 2026, price: null, sold: false, description: "Part of an ongoing series of small garden studies.", image_url: swatch("#cfd8b4", "#5d7346", "#f1e4d2") },
-  { ...base, id: "sample-4", title: "Night Market", medium: "Acrylic on wood panel", dimensions: "90 × 120 cm", year: 2026, price: 2400, sold: false, description: "Colour and movement from an evening market.", image_url: swatch("#3a2d4f", "#151020", "#d98b4a") },
+  { ...base, id: "sample-1", title: "Desert Light", medium: "Acrylic on canvas", dimensions: "60 × 75 cm", year: 2025, price: 850, sold: false, description: "Warm layers of ochre and rose, painted in the late afternoon.", image_url: swatch("#f3ead8", "#d9c39a", "#b08d57") },
+  { ...base, id: "sample-2", title: "Quiet Harbour", medium: "Oil on canvas", dimensions: "50 × 50 cm", year: 2024, price: 1200, sold: true, description: "Calm blues and a single warm horizon line.", image_url: swatch("#e9e2d4", "#a89a82", "#f7f1e6") },
+  { ...base, id: "sample-3", title: "Garden Study No. 4", medium: "Mixed media on paper", dimensions: "30 × 40 cm", year: 2026, price: null, sold: false, description: "Part of an ongoing series of small garden studies.", image_url: swatch("#d8cbb3", "#8c6d3f", "#f3ead8") },
+  { ...base, id: "sample-4", title: "Night Market", medium: "Acrylic on wood panel", dimensions: "90 × 120 cm", year: 2026, price: 2400, sold: false, description: "Colour and movement from an evening market.", image_url: swatch("#3b342b", "#1f1a15", "#c9a76b") },
 ];

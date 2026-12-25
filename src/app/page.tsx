@@ -9,7 +9,9 @@ export default async function GalleryPage() {
   return (
     <>
       <section className="hero">
-        <h1>Original Paintings</h1>
+        <p className="eyebrow">The HMSstyle Collection</p>
+        <h1>Art Gallery</h1>
+        <hr className="rule" />
         <p>Each piece is one of a kind. Click any artwork to see the details and send a request to buy.</p>
       </section>
       {artworks.length === 0 ? (
