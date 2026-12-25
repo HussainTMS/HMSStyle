@@ -15,9 +15,11 @@ export default function Logo() {
   return (
     <span className="logo">
       <LeafMark className="logo-leaf" />
-      <span className="logo-name">HMS <em>Style</em></span>
-      <span className="logo-line" />
-      <span className="logo-slogan">Every Piece Has a Story.<br />Every Creation Has a Soul.</span>
+      <span className="logo-words">
+        <span className="logo-name">HMS <em>Style</em></span>
+        <span className="logo-line" />
+        <span className="logo-slogan">Every Piece Has a Story.<br />Every Creation Has a Soul.</span>
+      </span>
     </span>
   );
 }
