@@ -19,6 +19,16 @@ async function prepareImage(file: File): Promise<Blob> {
   return new Promise((resolve) => canvas.toBlob((b) => resolve(b ?? file), "image/jpeg", 0.88));
 }
 
+/** Database and storage errors aren't always Error objects; pull out their message. */
+function errorMessage(err: unknown): string {
+  if (err && typeof err === "object") {
+    const e = err as { message?: unknown; details?: unknown; hint?: unknown; code?: unknown };
+    const parts = [e.message, e.details, e.hint].filter((x) => typeof x === "string" && x);
+    if (parts.length) return parts.join(" ") + (e.code ? ` (code ${e.code})` : "");
+  }
+  return typeof err === "string" && err ? err : "unknown error. Please try again.";
+}
+
 export default function ArtworkForm({ artwork }: { artwork?: Artwork }) {
   const router = useRouter();
   const [preview, setPreview] = useState<string | null>(artwork?.image_url ?? null);
@@ -31,6 +41,7 @@ export default function ArtworkForm({ artwork }: { artwork?: Artwork }) {
     setBusy(true); setError("");
     const f = new FormData(e.currentTarget);
     const db = browserClient();
+    let uploadedPath: string | null = null;
     try {
       let image_url = artwork?.image_url;
       let image_path = artwork?.image_path ?? null;
@@ -39,8 +50,8 @@ export default function ArtworkForm({ artwork }: { artwork?: Artwork }) {
         const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
         const up = await db.storage.from("artworks").upload(path, blob, { contentType: blob.type || "image/jpeg" });
         if (up.error) throw up.error;
+        uploadedPath = path;
         image_url = db.storage.from("artworks").getPublicUrl(path).data.publicUrl;
-        if (artwork?.image_path) await db.storage.from("artworks").remove([artwork.image_path]);
         image_path = path;
       }
       if (!image_url) throw new Error("Please choose a photo of the artwork.");
@@ -63,9 +74,17 @@ export default function ArtworkForm({ artwork }: { artwork?: Artwork }) {
         ? await db.from("artworks").update(record).eq("id", artwork.id)
         : await db.from("artworks").insert(record);
       if (res.error) throw res.error;
+
+      // Saved. Now it's safe to remove the old photo that was replaced.
+      if (uploadedPath && artwork?.image_path) {
+        await db.storage.from("artworks").remove([artwork.image_path]);
+      }
       router.push("/admin");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not save. Please try again.");
+      // Don't leave an orphaned photo behind if the save failed.
+      if (uploadedPath) await db.storage.from("artworks").remove([uploadedPath]).catch(() => {});
+      console.error("Save failed", err);
+      setError(`Could not save: ${errorMessage(err)}`);
       setBusy(false);
     }
   }

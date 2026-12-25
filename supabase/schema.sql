@@ -59,7 +59,16 @@ create policy "Owner can read requests"
   to authenticated
   using (true);
 
--- 3. Image storage --------------------------------------------------------
+-- 3. Table permissions ---------------------------------------------------
+-- Newer Supabase projects don't grant these by default. The row security
+-- rules above still decide which rows each visitor can see or change.
+grant usage on schema public to anon, authenticated;
+grant select on public.artworks to anon;
+grant select, insert, update, delete on public.artworks to authenticated;
+grant insert on public.inquiries to anon;
+grant select, insert on public.inquiries to authenticated;
+
+-- 4. Image storage --------------------------------------------------------
 insert into storage.buckets (id, name, public)
 values ('artworks', 'artworks', true)
 on conflict (id) do nothing;
